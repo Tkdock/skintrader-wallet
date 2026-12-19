@@ -149,7 +149,7 @@ export const SECURITY = {
 };
 
 // ---------- Backend (saldos y precios) ----------
-export const API_URL = "http://skintrader-backend.onrender.com"; // cambiar al desplegar
+export const API_URL = "https://skintrader-backend.onrender.com"; // cambiar al desplegar
 
 // ---------- Exportaciones calculadas ----------
 export const NET = NETWORKS[MODE];
