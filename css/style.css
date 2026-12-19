@@ -1,0 +1,744 @@
+/* frontend/css/style.css */
+/* ST Wallet · negro con verde y rojo neón (colores de SkinTrader).
+   Todos los colores están en :root: cambia ahí y cambia toda la app. */
+
+:root {
+  --bg: #000000;
+  --surface: #0c0c10;
+  --surface-2: #14141a;
+  --surface-3: #1b1b23;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f5f7fa;
+  --muted: #868b9b;
+
+  --green: #1aff8c;
+  --green-ink: #021a0e;
+  --green-soft: rgba(26, 255, 140, 0.12);
+  --green-glow: 0 0 22px rgba(26, 255, 140, 0.35);
+
+  --red: #ff2e57;
+  --red-soft: rgba(255, 46, 87, 0.12);
+  --red-glow: 0 0 22px rgba(255, 46, 87, 0.35);
+
+  --amber: #ffc857;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --gap: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  background:
+    radial-gradient(520px 320px at 0% -4%, rgba(26, 255, 140, 0.11), transparent 70%),
+    radial-gradient(520px 320px at 100% -4%, rgba(255, 46, 87, 0.11), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+/* Línea verde → rojo en el borde superior: la firma de SkinTrader */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), rgba(26, 255, 140, 0) 38%, rgba(255, 46, 87, 0) 62%, var(--red));
+  z-index: 80;
+  pointer-events: none;
+}
+
+#app { max-width: 480px; margin: 0 auto; }
+
+h1 { margin: 0; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.2px; }
+h2 { margin: 0; font-size: 1rem; font-weight: 650; }
+p { margin: 0; }
+.subtitle { color: var(--muted); }
+
+/* ---------- Pantallas ---------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: 20px 16px 36px;
+}
+
+.screen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ---------- Marca: cuadro partido rojo / verde con "ST" ---------- */
+.home-head h1,
+.welcome h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.home-head h1::before,
+.welcome h1::before {
+  content: "ST";
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #000;
+  background: linear-gradient(135deg, var(--red) 0 48%, var(--green) 52% 100%);
+}
+
+/* Bienvenida: marca grande al centro */
+.welcome {
+  min-height: calc(100vh - 80px);
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+.welcome h1 {
+  flex-direction: column;
+  font-size: 1.9rem;
+  gap: 18px;
+}
+.welcome h1::before {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  font-size: 2rem;
+  box-shadow: -10px 0 40px rgba(255, 46, 87, 0.35), 10px 0 40px rgba(26, 255, 140, 0.35);
+}
+.welcome .btn { margin-top: 2px; }
+
+/* ---------- Botones ---------- */
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 650;
+  padding: 15px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  width: 100%;
+  min-height: 52px;
+  transition: transform 0.06s, filter 0.15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.btn-primary {
+  background: var(--green);
+  border-color: transparent;
+  color: var(--green-ink);
+  box-shadow: var(--green-glow);
+}
+.btn-secondary { background: var(--surface-3); }
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--green);
+  width: auto;
+  min-height: 0;
+  padding: 8px 4px;
+  font-weight: 550;
+}
+.btn-small {
+  width: auto;
+  min-height: 0;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  border-radius: 999px;
+}
+
+.btn:focus-visible,
+.asset-row:focus-visible,
+.qa:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ---------- Formularios ---------- */
+label { color: var(--muted); font-size: 0.88rem; }
+
+input, textarea, select {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+  outline: none;
+}
+textarea { resize: vertical; }
+select { appearance: none; }
+.address-input { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; }
+.amount-input { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.form-error { color: var(--red); min-height: 1.2em; font-size: 0.93rem; }
+.lock-note { color: var(--amber); }
+
+.pin-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 8px;
+  align-items: center;
+}
+.pin-row label { grid-column: 1 / -1; }
+.pin-input { letter-spacing: 3px; font-size: 1.2rem; }
+
+.check-row { display: flex; gap: 10px; align-items: center; color: var(--text); }
+.check-row input { width: 22px; height: 22px; flex: none; accent-color: var(--green); }
+.check-word { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Avisos ---------- */
+.warning {
+  background: var(--red-soft);
+  border: 1px solid rgba(255, 46, 87, 0.45);
+  color: #ffd0d9;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.93rem;
+}
+.legal-note { color: var(--muted); font-size: 0.82rem; }
+
+.error-box {
+  margin: 20px 16px;
+  padding: 16px;
+  background: var(--red-soft);
+  border: 1px solid rgba(255, 46, 87, 0.45);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.testnet-banner {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: #1a0509;
+  color: var(--red);
+  border-bottom: 1px solid rgba(255, 46, 87, 0.5);
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 8px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--surface-3);
+  border: 1px solid var(--green);
+  box-shadow: var(--green-glow);
+  color: var(--text);
+  padding: 11px 18px;
+  border-radius: 999px;
+  z-index: 100;
+  max-width: 90%;
+  text-align: center;
+}
+
+/* ---------- Frase semilla ---------- */
+.seed-input { min-height: 112px; }
+
+.seed-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.seed-word {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.seed-num { color: var(--green); width: 1.6em; text-align: right; font-size: 0.82rem; }
+.seed-text { font-weight: 650; }
+
+.seed-rules { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.92rem; }
+.seed-rules li { margin: 4px 0; }
+
+/* ---------- Inicio ---------- */
+.home-head { display: flex; justify-content: space-between; align-items: center; }
+
+.total-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px 0 4px;
+  text-align: center;
+}
+.total-label { color: var(--muted); font-size: 0.9rem; }
+.total-amount {
+  font-size: 3rem;
+  font-weight: 750;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.home-note { color: var(--amber); font-size: 0.82rem; max-width: 30ch; }
+
+/* Enviar (rojo) y Recibir (verde) */
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.qa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.06s;
+}
+.qa:active { transform: scale(0.97); }
+.qa-ico {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #000;
+}
+.qa-send { border: 1px solid rgba(255, 46, 87, 0.55); }
+.qa-send .qa-ico { background: var(--red); box-shadow: var(--red-glow); }
+.qa-receive { border: 1px solid rgba(26, 255, 140, 0.55); }
+.qa-receive .qa-ico { background: var(--green); box-shadow: var(--green-glow); }
+
+/* Tarjetas de red */
+.chain-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 14px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.chain-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 4px; }
+.chain-head h2 { display: flex; align-items: center; gap: 8px; }
+.chain-head h2::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+.chain-tron .chain-head h2::before { background: var(--red); box-shadow: 0 0 10px var(--red); }
+.chain-head .btn-link {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.asset-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.asset-item + .asset-item { border-top: 1px solid var(--line); }
+.asset-row {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 6px;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.asset-row:active { background: var(--surface-2); }
+.asset-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #000;
+  background: var(--surface-3);
+}
+.asset-icon-SOL { background: linear-gradient(135deg, #1aff8c, #00b3ff); }
+.asset-icon-TRX { background: var(--red); color: #fff; }
+.asset-icon-USDT { background: #26a17b; color: #fff; font-size: 1.1rem; }
+.asset-icon-ST { background: linear-gradient(135deg, var(--red) 0 48%, var(--green) 52% 100%); }
+.asset-main, .asset-right { display: flex; flex-direction: column; min-width: 0; }
+.asset-right { align-items: flex-end; }
+.asset-symbol { font-weight: 700; }
+.asset-net { color: var(--muted); font-size: 0.82rem; }
+.asset-amount { font-weight: 650; font-variant-numeric: tabular-nums; }
+.asset-usd { color: var(--muted); font-size: 0.82rem; min-height: 1.2em; }
+
+/* ---------- Pestañas de red ---------- */
+.tab-row {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.tab-row .btn { flex: 1; background: none; border: none; color: var(--muted); }
+.tab-row .btn-primary { background: var(--green); color: var(--green-ink); box-shadow: var(--green-glow); }
+
+/* ---------- Recibir ---------- */
+.receive-network { color: var(--green); font-weight: 650; }
+.qr-box {
+  background: #fff;
+  border-radius: 22px;
+  padding: 10px;
+  align-self: center;
+  box-shadow: 0 0 40px rgba(26, 255, 140, 0.2);
+}
+.qr-canvas { display: block; width: 220px; height: 220px; image-rendering: pixelated; }
+.address-full {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  background: var(--surface);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* ---------- Revisión y resultado ---------- */
+.review-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.review-label { color: var(--muted); }
+.review-value { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.review-strong { border-color: rgba(26, 255, 140, 0.55); }
+.review-strong .review-value { color: var(--green); }
+
+.result a { color: var(--green); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ===== Parte 3: tarjeta de saldo, iconos reales y pantalla de PIN ===== */
+
+/* Saldo como tarjeta de crédito */
+.total-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  text-align: left;
+  gap: 2px;
+  padding: 78px 20px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(260px 200px at 100% 0%, rgba(255, 46, 87, 0.38), transparent 70%),
+    radial-gradient(260px 200px at 0% 100%, rgba(26, 255, 140, 0.30), transparent 70%),
+    linear-gradient(145deg, #15151c, #050507);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.6) inset;
+}
+.total-card::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 42px;
+  height: 31px;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.28) 32% 34%, transparent 34% 66%, rgba(0, 0, 0, 0.28) 66% 68%, transparent 68%),
+    linear-gradient(0deg, transparent 46%, rgba(0, 0, 0, 0.28) 46% 54%, transparent 54%),
+    linear-gradient(135deg, #f1d58a, #b98e35);
+}
+.total-card::after {
+  content: "SkinTrader";
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.total-card .total-label { color: rgba(255, 255, 255, 0.6); }
+.total-card .total-amount { font-size: 2.6rem; }
+.total-card .btn-link { padding: 6px 0 2px; }
+.total-card .home-note { max-width: none; }
+
+/* Iconos de los activos (dibujados en el propio CSS, sin archivos) */
+.asset-icon-SOL,
+.asset-icon-USDT,
+.asset-icon-TRX {
+  font-size: 0;
+  color: transparent;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.asset-icon-SOL {
+  background-image: url("../icons/sol.png");
+}
+.asset-icon-USDT {
+  background-image: url("../icons/usdt.png");
+}
+.asset-icon-TRX {
+  background-image: url("../icons/trx.png");
+}
+
+/* Pantalla de PIN (desbloqueo): centrada y con la marca */
+.pin-unlock {
+  min-height: calc(100vh - 80px);
+  justify-content: center;
+  gap: 16px;
+}
+.pin-unlock h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.7rem;
+}
+.pin-unlock h1::before {
+  content: "ST";
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 26px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #000;
+  background: linear-gradient(135deg, var(--red) 0 48%, var(--green) 52% 100%);
+  box-shadow: -10px 0 36px rgba(255, 46, 87, 0.35), 10px 0 36px rgba(26, 255, 140, 0.35);
+}
+.pin-unlock .pin-input { text-align: center; font-size: 1.4rem; }
+.pin-unlock .btn-link { align-self: center; }
+
+/* Iconos reales: fondo transparente */
+.asset-icon-SOL, .asset-icon-USDT, .asset-icon-TRX { background-color: transparent; }
+
+/* Título más compacto para que quepa "SkinTrader Wallet" */
+.home-head h1 { font-size: 1.2rem; }
+
+/* ST: próximamente */
+.asset-soon .asset-row { cursor: default; opacity: 0.85; }
+.asset-soon .asset-row:active { background: none; }
+.soon-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: rgba(255, 200, 87, 0.12);
+  border: 1px solid rgba(255, 200, 87, 0.4);
+}
+/* Selector de activo al enviar */
+.asset-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.asset-chip {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.asset-chip .asset-icon { width: 30px; height: 30px; font-size: 0.7rem; }
+.asset-chip.is-active {
+  color: var(--text);
+  border-color: var(--green);
+  background: var(--green-soft);
+  box-shadow: var(--green-glow);
+}
+.asset-chip:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* Bitcoin */
+.asset-icon-BTC {
+  font-size: 0;
+  color: transparent;
+  background: transparent url("../icons/btc.png") center / cover no-repeat;
+}
+.chain-bitcoin .chain-head h2::before { background: #f7931a; box-shadow: 0 0 10px #f7931a; }
+
+/* Con 3 redes, las pestañas necesitan menos espacio */
+.tab-row .btn { padding: 10px 6px; font-size: 0.85rem; min-height: 44px; }
+
+/* BNB y Ethereum */
+.asset-icon-BNB {
+  font-size: 0;
+  color: transparent;
+  background: transparent url("../icons/bnb.png") center / cover no-repeat;
+}
+.asset-icon-ETH {
+  font-size: 0;
+  color: transparent;
+  background: transparent url("../icons/eth.png") center / cover no-repeat;
+}
+.chain-bnb .chain-head h2::before { background: #f3ba2f; box-shadow: 0 0 10px #f3ba2f; }
+.chain-ethereum .chain-head h2::before { background: #627eea; box-shadow: 0 0 10px #627eea; }
+
+/* Con 5 redes, las pestañas pasan a dos filas */
+.tab-row { flex-wrap: wrap; border-radius: 22px; }
+.tab-row .btn { flex: 1 1 30%; }
+
+/* Pestañas de red en 3 columnas */
+.tab-row { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 22px; }
+.tab-row .btn { padding: 10px 4px; font-size: 0.8rem; }
+
+/* ===== Logo de la wallet ===== */
+.brand-logo {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 8px;
+  border-radius: 34px;
+  object-fit: cover;
+  box-shadow:
+    0 0 26px rgba(26, 255, 140, 0.35),
+    0 0 26px rgba(255, 46, 87, 0.35);
+}
+
+/* Quitar el cuadro ST viejo: ahora usamos el logo */
+.welcome h1::before,
+.pin-unlock h1::before {
+  display: none;
+}
+
+/* ===== Pantalla principal: logo pequeño ===== */
+.home-head h1::before {
+  content: "";
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: url("../icons/icon-512.png") center / cover no-repeat;
+  box-shadow: -4px 0 14px rgba(255, 46, 87, 0.45), 4px 0 14px rgba(26, 255, 140, 0.45);
+}
+
+/* ===== Brillo neón rojo y verde, como el logo ===== */
+.home-head h1,
+.welcome h1,
+.pin-unlock h1 {
+  text-shadow: -2px 0 16px rgba(255, 46, 87, 0.55), 2px 0 16px rgba(26, 255, 140, 0.55);
+}
+
+.total-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    -10px 0 34px rgba(255, 46, 87, 0.28),
+    10px 0 34px rgba(26, 255, 140, 0.28);
+}
+
+.chain-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    -6px 0 22px rgba(255, 46, 87, 0.12),
+    6px 0 22px rgba(26, 255, 140, 0.12);
+}
+
+.btn-primary {
+  box-shadow: 0 0 24px rgba(26, 255, 140, 0.45);
+}
+
+.asset-row:active {
+  background: linear-gradient(90deg, var(--red-soft), var(--green-soft));
+}
+/* ===== Pestañas de red: solo logos ===== */
+.tab-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 6px;
+  border-radius: 22px;
+}
+.tab-row .btn {
+  flex: none;
+  min-height: 52px;
+  padding: 8px 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+}
+.tab-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.55;
+  filter: grayscale(0.6);
+  transition: opacity 0.15s;
+}
+.tab-row .btn-primary {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 16px rgba(26, 255, 140, 0.45), inset 0 0 0 1px rgba(26, 255, 140, 0.7);
+}
+.tab-row .btn-primary .tab-ico {
+  opacity: 1;
+  filter: none;
+}
+
+/* Icono del token ST */
+.asset-icon-ST {
+  font-size: 0;
+  color: transparent;
+  background: url("../icons/st.png") center / cover no-repeat;
+  box-shadow: 0 0 14px rgba(255, 46, 87, 0.35), 0 0 14px rgba(26, 255, 140, 0.25);
+}
