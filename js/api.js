@@ -26,25 +26,37 @@ async function request(path) {
   }
 }
 
-// ---------- Saldos ----------
-// Devuelve { SOL: 1.2, USDT: 10, ST: null }  (null = no disponible)
-// Primero intenta el backend; si falla, consulta la red directamente.
 export async function getBalances(chain, address) {
   const mod = CHAINS[chain];
   if (!mod) throw new Error(`Red no soportada: ${chain}`);
   if (!mod.isValidAddress(address)) throw new Error("Dirección inválida");
 
+  let fromBackend = null;
   try {
     const data = await request(
       `/api/balances/${encodeURIComponent(chain)}/${encodeURIComponent(address)}`
     );
-    if (data && typeof data === "object" && data.balances) {
-      return { ...data.balances, _source: "backend" };
-    }
-    throw new Error("Respuesta inesperada");
-  } catch (_) {
+    if (data && typeof data === "object" && data.balances) fromBackend = data.balances;
+  } catch (_) { /* se usa la lectura directa */ }
+
+  // Si el backend dio todo, listo. Si faltó algo (null), se completa leyendo la red.
+  const missing = !fromBackend || Object.entries(fromBackend).some(
+    ([k, v]) => !k.startsWith("_") && k !== "ST" && v === null
+  );
+  if (fromBackend && !missing) return { ...fromBackend, _source: "backend" };
+
+  try {
     const direct = await mod.getBalances(address);
-    return { ...direct, _source: "direct" };
+    const merged = { ...direct };
+    if (fromBackend) {
+      for (const [k, v] of Object.entries(fromBackend)) {
+        if (v !== null && merged[k] == null) merged[k] = v;
+      }
+    }
+    return { ...merged, _source: fromBackend ? "mixed" : "direct" };
+  } catch (e) {
+    if (fromBackend) return { ...fromBackend, _source: "backend" }; // mejor algo que nada
+    throw e;
   }
 }
 
