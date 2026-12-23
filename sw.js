@@ -2,7 +2,7 @@
 // Guarda la app para que abra rápido y sin conexión.
 // REGLA: nunca se guarda nada de las redes (saldos, RPC, precios).
 
-const VERSION = "stw-v1.4";   // súbelo (v2, v3...) cada vez que cambies archivos
+const VERSION = "stw-v1.5";   // súbelo (v2, v3...) cada vez que cambies archivos
 
 const SHELL = [
   "./", "./index.html", "./manifest.json", "./css/style.css",

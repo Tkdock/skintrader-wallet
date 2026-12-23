@@ -148,9 +148,15 @@ export function makeEvm(key) {
       try {
         rc = await tx.wait(1, WAIT_MS);
       } catch (e) {
-        if (e && e.code === "TIMEOUT") return "pending";
-        throw e;
-      }
+        // la transacción YA salió. Si falla la consulta de confirmación (el nodo público
+        // se satura, se cae la conexión...) no es un error del envío: queda "pendiente".
+        // Solo es rechazo si la red lo dice de forma clara.
+        if (e && (e.code === "CALL_EXCEPTION" || e.code === "TRANSACTION_REPLACED")
+            && e.receipt && e.receipt.status === 0){
+          throw new Error(`La red rechazó la transacción (${label}).`);
+        }
+         return "pending";
+      }   
       if (!rc || rc.status !== 1) throw new Error(`La red rechazó la transacción (${label}).`);
       return "ok";
     }
