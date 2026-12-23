@@ -742,3 +742,58 @@ select { appearance: none; }
   background: url("../icons/st.png") center / cover no-repeat;
   box-shadow: 0 0 14px rgba(255, 46, 87, 0.35), 0 0 14px rgba(26, 255, 140, 0.25);
 }
+
+/* ===== Historial e instalar app ===== */
+[hidden] { display: none !important; }
+
+/* Botón Historial: ancho completo debajo de Enviar y Recibir */
+.qa-history { grid-column: 1 / -1; min-height: 48px; border: 1px solid rgba(255, 200, 87, 0.55); }
+.qa-history .qa-ico { background: var(--amber); }
+
+/* Instalar app */
+.install-card { display: flex; flex-direction: column; gap: 8px; }
+.install-btn { border-color: rgba(26, 255, 140, 0.45); color: var(--green); }
+.install-hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+/* Pantalla de historial */
+.history h2 { margin-top: 6px; }
+.history-list, .history-explorers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.history-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.history-ico { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.history-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.history-title { font-weight: 700; }
+.history-sub { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.history-note { color: var(--amber); font-size: 0.82rem; }
+.history-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.88rem; }
+.history-links a { color: var(--green); }
+.history-empty { color: var(--muted); padding: 14px; text-align: center; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius-sm); }
+.history-clear { align-self: flex-start; color: var(--red); }
+.history-explorer {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.history-explorer-name { font-weight: 650; }
+.history-explorer-go { color: var(--green); font-size: 0.88rem; }

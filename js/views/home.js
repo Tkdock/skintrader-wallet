@@ -6,6 +6,7 @@ import { TOK } from "../config.js";
 import { CHAINS, NATIVE, LABEL as NETWORK_LABEL } from "../chains/meta.js";
 import { getBalances, getPrices, totalUsd } from "../api.js";
 import { lock } from "../crypto/pin.js";
+import { isInstalled, canPrompt, promptInstall, installSteps } from "../install.js";
 
 const REFRESH_MS = 30 * 1000;
 
@@ -171,6 +172,25 @@ export async function render(root) {
     );
   }
 
+  // ---------- Instalar la app ----------
+  // No aparece si la wallet ya está abierta como app instalada
+  function installCard() {
+    if (isInstalled()) return null;
+    const hint = h("p", { class: "install-hint", hidden: true }, installSteps());
+    const btn = h("button", { class: "btn btn-secondary install-btn", type: "button" },
+      "Instalar app");
+    const card = h("section", { class: "install-card" }, btn, hint);
+    btn.addEventListener("click", async () => {
+      if (canPrompt()) {
+        const r = await promptInstall();
+        if (r === "accepted") { toast("Instalando..."); card.remove(); }
+        return;
+      }
+      hint.hidden = !hint.hidden; // el navegador no lo permite con un toque: mostrar los pasos
+    });
+    return card;
+  }
+
   // ---------- Bloquear ----------
   function lockNow() {
     stop();
@@ -196,8 +216,12 @@ export async function render(root) {
         h("button", { class: "qa qa-send", type: "button", onclick: () => navigate("send", { chain: "solana", symbol: "SOL" }) },
           h("span", { class: "qa-ico", "aria-hidden": "true" }, "↑"), h("span", {}, "Enviar")),
         h("button", { class: "qa qa-receive", type: "button", onclick: () => navigate("receive", { chain: "solana" }) },
-          h("span", { class: "qa-ico", "aria-hidden": "true" }, "↓"), h("span", {}, "Recibir"))
+          h("span", { class: "qa-ico", "aria-hidden": "true" }, "↓"), h("span", {}, "Recibir")),
+        h("button", { class: "qa qa-history", type: "button", onclick: () => navigate("history") },
+          h("span", { class: "qa-ico", "aria-hidden": "true" }, "\u2261"), h("span", {}, "Historial"))  
       ),
+      installCard(),
+      
    ...CHAINS.map((c) => chainCard(c)),
       h("p", { class: "legal-note" },
         "Los saldos y precios son informativos. Antes de cada envío se comprueba tu saldo en la red.")

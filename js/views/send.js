@@ -7,6 +7,7 @@ import { calcBreakdown, describeBreakdown, fromBaseUnits } from "../fees.js";
 import { getPrices } from "../api.js";
 import { tryUnlock, getPhrase } from "../crypto/pin.js";
 import { MODS } from "../chains/registry.js";
+import { addEntry } from "../history.js";
 import { CHAINS, NATIVE, NATIVE_DEC, LABEL, ICON } from "../chains/meta.js";
 
 const assetsOf = (chain) => [NATIVE[chain], ...Object.keys(TOK[chain])].filter((s) => s !== "ST"); // ST: próximamente
@@ -256,8 +257,17 @@ export async function render(root, params = {}) {
           feeBase: ctx.b.feeBase,
           feeTo: ctx.b.recipient,
         });
-        showResult(ctx, res);
-      } catch (e) {
+      // Anotar en el historial (solo si la red devolvio el id de la transacción)
+      if (res && Array.isArray(res.txids) && res.txids.length) {
+        addEntry({
+          chain: ctx.chain, symbol: ctx.symbol, amount: ctx.b.amount, to: ctx.to,
+          txids: res.txids,
+          feed: ctx.b.feeBase > On ? `${ctx.b.fee} ${ctx.symbol}` : "",
+          note: res.note || "",
+        });
+      }
+      showResult(ctx, res);
+    } catch (e) {
         console.error(e);
         showResult(ctx, null, e);
       } finally {

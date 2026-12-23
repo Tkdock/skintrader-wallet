@@ -5,6 +5,7 @@ import { hasVault } from "./crypto/vault.js";
 import { startAutoLock, isUnlocked, getPhrase } from "./crypto/pin.js";
 import { MODS } from "./chains/registry.js";
 import { IS_TESTNET } from "./config.js";
+import "./install.js"; // guarda el aviso de instalacion del navegador desde el arranque
 
 // ---------- Estado (solo datos públicos; NUNCA la frase ni claves) ----------
 export const state = { addresses: null };
@@ -43,8 +44,9 @@ const VIEWS = {
   home: "home",
   send: "send",
   receive: "receive",
+  history: "history",
 };
-const PROTECTED = new Set(["home", "send", "receive"]);
+const PROTECTED = new Set(["home", "send", "receive", "history"]);
 
 let root = null;
 let current = null;

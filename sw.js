@@ -2,7 +2,7 @@
 // Guarda la app para que abra rápido y sin conexión.
 // REGLA: nunca se guarda nada de las redes (saldos, RPC, precios).
 
-const VERSION = "stw-v1.3";   // súbelo (v2, v3...) cada vez que cambies archivos
+const VERSION = "stw-v1.4";   // súbelo (v2, v3...) cada vez que cambies archivos
 
 const SHELL = [
   "./", "./index.html", "./manifest.json", "./css/style.css",
@@ -22,6 +22,7 @@ const SHELL = [
   "./js/chains/evm.js", "./js/chains/bnb.js", "./js/chains/ethereum.js",
   "./vendor/btc-signer.js", "./vendor/bip32.js",
   "./js/chains/bitcoin.js", "./js/chains/registry.js", "./js/chains/meta.js",
+  "./js/install.js", "./js/history.js", "./js/view/history.js,"
 ];
 
 self.addEventListener("install", (event) => {
