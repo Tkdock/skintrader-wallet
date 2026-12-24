@@ -262,7 +262,7 @@ export async function render(root, params = {}) {
         addEntry({
           chain: ctx.chain, symbol: ctx.symbol, amount: ctx.b.amount, to: ctx.to,
           txids: res.txids,
-          feed: ctx.b.feeBase > On ? `${ctx.b.fee} ${ctx.symbol}` : "",
+          feed: ctx.b.feeBase > 0n ? `${ctx.b.fee} ${ctx.symbol}` : "",
           note: res.note || "",
         });
       }

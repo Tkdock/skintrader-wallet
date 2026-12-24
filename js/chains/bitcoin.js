@@ -152,10 +152,22 @@ export async function send({ phrase, to, amountBase, feeBase, feeTo }) {
     const outSum = amountBase + p.feeOut + p.change;
     if (inSum - outSum !== p.netFee) throw new Error("La transacción no cuadra. No se envió.");
 
+  // El id lo calculamos nosotros: es el mismo que tendra la red.
+  let txid = tx.id;
+  try {
     const res = await api("/tx", { method: "POST", headers: { "Content-Type": "text/plain" }, body: tx.hex });
-    const txid = (await res.text()).trim();
-    if (!/^[0-9a-f]{64}$/i.test(txid)) throw new Error("La red no devolvió un id de transacción válido.");
-    return { txids: [txid] };
+    const back = (await res.text()).trim();
+    if (/^[0-9a-f]{64}$/i.test(back)) txid = back; // si la red responde raro, nos quedamos con el nuestro
+  } catch (e) {
+    // 4xx: la red rechazó la transacción de forma clara, no salió nada.
+    if (/Bitcoin API 4\d\d/.test(String((e && e.message) || ""))) throw e;
+    // Otro fallo (se cortó la conexión, tardó demaciado): puede haber salido
+    return {
+      txids: [txid],
+      note: "No se pudo confirmar que la red recibió el envío. Revisa el explorador antes de repetirlo.",
+    };
+  }
+  return { txids: [txid] };
   } finally {
     priv.fill(0);
   }
